@@ -376,7 +376,8 @@ html.sem-rolagem.pencil-on .dialogo button { cursor: pointer; }
   /* texto e botão; a sala numa faixa (4:3, só TV, alto do quadro e mesa); a nota; as duas fotos lado a lado (aula3, depois aula),
      com a mesma altura: as colunas seguem a proporção de cada foto, descontando a moldura (18 px) */
   .agora { gap: var(--space-6); }
-  .agora__comp { row-gap: var(--space-3); }
+  .agora__comp { row-gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+  .selo { width: 100%; min-width: 0; container-type: inline-size; } /* a largura vem do layout, não do canvas: o ResizeObserver redesenha ao estreitar */
   .comp { display: contents; }
   .agora__selo { position: relative; inset: auto; aspect-ratio: 4 / 3; order: 1; }
   .agora__comp .annot { position: relative; top: auto; order: 2; margin-bottom: -10px; padding: 0; }
