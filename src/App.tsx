@@ -3,7 +3,7 @@ import {
   hero, gallery, tcc, compact, agora, app, curriculo, retratos, retratoAtivo,
   stack, stackYear, stackPeriods, stackAll, teaching, contact, heroFacts, type Media, type StackRow, type StackMark,
 } from './content'
-import { canUsePencil, readPencilPref, savePencilPref, startPencil } from './cursor'
+import { canUsePencil, startPencil } from './cursor'
 import { iniciaRetrato } from './retrato'
 import { iniciaSala } from './sala'
 
@@ -892,7 +892,7 @@ function Contact() {
   )
 }
 
-function Footer({ pencilAvailable, pencilOn, onTogglePencil }: { pencilAvailable: boolean; pencilOn: boolean; onTogglePencil: () => void }) {
+function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__row">
@@ -900,14 +900,6 @@ function Footer({ pencilAvailable, pencilOn, onTogglePencil }: { pencilAvailable
         <ul>
           <li><a className="link" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a className="link" href={contact.github} target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a className="link" href="#masthead">Voltar ao topo</a></li>
-          {pencilAvailable && (
-            <li>
-              <button type="button" className="textbtn" onClick={onTogglePencil}>
-                {pencilOn ? 'Desligar o cursor de lápis' : 'Ligar o cursor de lápis'}
-              </button>
-            </li>
-          )}
         </ul>
       </div>
     </footer>
@@ -917,7 +909,6 @@ function Footer({ pencilAvailable, pencilOn, onTogglePencil }: { pencilAvailable
 /* ---------- Página ---------- */
 export default function App() {
   const [available, setAvailable] = useState(() => canUsePencil())
-  const [pencilOn, setPencilOn] = useState(() => readPencilPref())
 
   // Reage se a pessoa ligar "reduzir movimento" ou trocar de mouse para toque
   useEffect(() => {
@@ -928,11 +919,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!available || !pencilOn) return
+    if (!available) return
     return startPencil()
-  }, [available, pencilOn])
-
-  const toggle = () => setPencilOn((v) => { savePencilPref(!v); return !v })
+  }, [available])
 
   return (
     <>
@@ -946,7 +935,7 @@ export default function App() {
         <StackYear />
         <Contact />
       </main>
-      <Footer pencilAvailable={available} pencilOn={pencilOn} onTogglePencil={toggle} />
+      <Footer />
     </>
   )
 }

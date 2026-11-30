@@ -355,7 +355,7 @@ img { display: block; max-width: 100%; }
 .sem-rolagem { overflow: hidden; }
 /* Com o aviso aberto, o rastro e o lápis somem e o cursor normal volta (o lápis ficaria atrás do aviso) */
 html.sem-rolagem #pencil-trail, html.sem-rolagem #pencil-dot, html.sem-rolagem #pencil-cursor { visibility: hidden; }
-html.sem-rolagem.pencil-on, html.sem-rolagem.pencil-on .dialogo { cursor: auto; }
+html.sem-rolagem.pencil-on, html.sem-rolagem.pencil-on .dialogo, html.sem-rolagem.pencil-on .dialogo * { cursor: auto; }
 html.sem-rolagem.pencil-on .dialogo button { cursor: pointer; }
 .dialogo { padding: 0; border: var(--border-hairline) solid var(--ink); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); max-width: min(92vw, 420px); }
 .dialogo::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
