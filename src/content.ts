@@ -17,7 +17,7 @@ export const hero = {
   lead: 'Comecei no atendimento, ouvindo demandas e registrando chamados. Nas escolas, descobri como automatizar as tarefas que se repetiam toda semana. Hoje, uno tecnologia e sala de aula: dou aula de TI e desenvolvo ferramentas pensadas para facilitar o dia a dia de quem ensina e de quem aprende.',
   // os três números da abertura são contados do conteúdo: veja `heroFacts`, no fim do arquivo
   annotation: 'eu, dando aula',
-  now: 'Hoje dou aula no ensino técnico, no interior do Maranhão, para turmas de Informática para Internet e de Programação de Jogos Digitais. Quando falta equipamento no laboratório, a aula precisa continuar. É daí que vem o app que estou começando a desenvolver: offline-first, em TypeScript, com módulos de ilustração, simulação e questionário que rodam no celular sem internet e guardam as respostas no aparelho até a conexão voltar.',
+  now: 'Dou aula no ensino técnico, no interior do Maranhão, para turmas de Informática para Internet e de Programação de Jogos Digitais. Quando falta equipamento ou internet, a aula precisa continuar. É daí que vem o Digiowa: um app em que os módulos da aula chegam ao celular dos estudantes e funcionam sem conexão.',
   // Opcional: uma situação real de sala de aula, em uma frase. Vazio = não aparece.
   classroomLine: '',
 }
@@ -100,10 +100,23 @@ export const compact: Project[] = [
     // Com `on: true`, o título do projeto vira link (abre em nova aba)
     link: { href: 'https://github.com/hitawana/jusinforma-portal', on: true },
   },
-  { id: 'tiraco', name: 'Tiracó', desc: 'RPG educativo sobre a cultura das quebradeiras de coco do Maranhão. Premiado no XVII Encontro Científico da UNDB, em 2024.', role: 'Autoria' },
-  { id: 'profile-health', name: 'Profile Analyts Health', desc: 'SPA sem servidor que lê a planilha .xlsx do corredor e projeta o tempo da próxima prova: média móvel ponderada quando a distância é parecida com o histórico, equação de Riegel quando há salto de distância.', role: 'Autoria' },
+  {
+    id: 'tiraco', name: 'Tiracó', desc: 'RPG educativo sobre a cultura das quebradeiras de coco do Maranhão. Premiado no XVII Encontro Científico da UNDB, em 2024.', role: 'Autoria',
+    link: { href: 'https://www.even3.com.br/anais/xviiec/1023113-um-rpg-de-aventura-e-exploracao-inspirado-nos-povos-tradicionais-brasileiros/', on: true },
+  },
+  {
+    id: 'profile-health', name: 'Profile Analyts Health',
+    desc: 'Lê a planilha de treinos do corredor e estima o tempo da próxima prova, com média móvel ponderada ou equação de Riegel quando a distância muda. A análise roda no navegador e tem API própria em Python (FastAPI), com testes automatizados e CI no GitHub Actions.',
+    role: 'Autoria',
+    link: { href: 'https://github.com/hitawana/profile-analytics-health', on: true },
+  },
+  {
+    id: 'digiowa', name: 'Digiowa',
+    desc: 'O professor libera o módulo na véspera, e a turma chega à aula com texto, questões e laboratório já no aparelho. O aluno recebe nota e gabarito comentado; o professor acompanha quem já baixou e quem já entregou.',
+    role: 'Autoria',
+    link: { href: 'https://github.com/hitawana/Digiowa_app', on: true },
+  },
   { id: 'canhoto', name: 'Sistema Canhoto', desc: 'Protótipo idealizado como solução para a gestão de notas de uma escola', role: 'Orientação técnica' },
-  { id: 'jogos', name: 'Jogos educativos de quiz', desc: 'Jogo da Comunicação, Human or AI? e Show de Tradições: quizzes educativos personalizados para o tema de cada evento da escola. Construídos com o público idealizador, funcionam como ponte entre o conteúdo e a ferramenta técnica, aumentando a imersão dos participantes.', role: 'Orientação técnica' },
 ]
 
 /* ---------- Agora ----------
@@ -118,8 +131,8 @@ export const agora = {
   legenda: 'Duas fotos de aula: Hitawana em sala com o notebook aberto, e a sala com a TV e dois celulares com jogos em pixel dos estudantes.',
   texto: hero.now,
   fotos: [
-    // aula3: o original sem os 200 px de cima (onde aparecem rostos de estudantes), só reduzido
-    { src: 'imagens/web/aula-sala-notebook.jpg', alt: 'Hitawana em sala de aula, com o notebook aberto na mesa.', width: 740, height: 543 },
+    // foto de 17/12: o original sem os 80 px de cima (onde aparece o rosto de um estudante), só reduzido
+    { src: 'imagens/web/aula-notebook-planilha.jpg', alt: 'Hitawana em sala de aula, com o notebook aberto na mesa.', width: 740, height: 575 },
     { src: 'imagens/web/aula-tv-celulares.jpg', alt: 'Sala de aula com a TV mostrando o slide da aula e dois celulares com jogos em pixel feitos pelos estudantes.', width: 800, height: 600 },
   ] as Media[],
 }
@@ -128,8 +141,8 @@ export const agora = {
    Com `href`, o botão abre o link numa nova aba. Vazio: o botão abre o aviso "Em andamento". */
 export const app = {
   href: '',
-  titulo: 'Em construção',
-  aviso: 'O app está em desenvolvimento. O link aparece aqui quando a primeira versão for publicada.',
+  titulo: 'Em pesquisa',
+  aviso: 'O Digiowa está em fase de pesquisa. O link aparece aqui quando houver uma demonstração pública.',
 }
 
 /* Currículo em PDF (publicado junto com o artifact). Baixado pelo botão da abertura e pelo item "Currículo" do menu. */
@@ -203,8 +216,8 @@ export const stackYear: StackRow[] = [
   {
     name: 'TypeScript', group: 'Linguagens',
     // estudo atual: da segunda quinzena de setembro até hoje
-    marks: [...usoPython(), { kind: 'estudo', ctx: 'Projeto pessoal', what: 'app de ensino offline', start: ini('set') + 1, end: 'hoje' }],
-    milestones: [{ month: mes('nov'), name: 'App de ensino offline: início', ctx: 'Projeto pessoal' }],
+    marks: [...usoPython(), { kind: 'estudo', ctx: 'Projeto pessoal', what: 'Digiowa', start: ini('set') + 1, end: 'hoje' }],
+    milestones: [{ month: mes('dez'), name: 'Digiowa v0.1: push validado no emulador', ctx: 'Projeto pessoal' }],
   },
 
   // Desenvolvimento web

@@ -416,14 +416,14 @@ function AppCta() {
   const dlg = useRef<HTMLDialogElement>(null)
   const btn = useRef<HTMLButtonElement>(null)
   if (app.href) {
-    return <a className="btn btn--secondary agora__cta" href={app.href} target="_blank" rel="noopener noreferrer"><BtnFx />Conhecer o app</a>
+    return <a className="btn btn--secondary agora__cta" href={app.href} target="_blank" rel="noopener noreferrer"><BtnFx />Conhecer o Digiowa</a>
   }
   const abre = () => { document.documentElement.classList.add('sem-rolagem'); dlg.current?.showModal() }
   const fecha = () => dlg.current?.close()
   const aoFechar = () => { document.documentElement.classList.remove('sem-rolagem'); btn.current?.focus() }
   return (
     <>
-      <button type="button" className="btn btn--secondary agora__cta" ref={btn} aria-haspopup="dialog" onClick={abre}><BtnFx />Conhecer o app</button>
+      <button type="button" className="btn btn--secondary agora__cta" ref={btn} aria-haspopup="dialog" onClick={abre}><BtnFx />Conhecer o Digiowa</button>
       <dialog className="dialogo" ref={dlg} aria-labelledby="dialogo-app-titulo" onClose={aoFechar}
         onClick={(e) => { if (e.target === dlg.current) fecha() }}>
         <div className="dialogo__corpo">
